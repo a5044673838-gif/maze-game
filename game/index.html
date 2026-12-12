@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cartographer's Vault — a maze of tide and crystal</title>
+<style>
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    background: #050f1a;
+    display: grid; place-items: center;
+  }
+  #game {
+    width: min(100vw, calc(100vh * 16 / 9));
+    aspect-ratio: 16 / 9;
+    display: block;
+    touch-action: none;
+    cursor: crosshair;
+    box-shadow: 0 0 60px rgba(24, 153, 168, 0.25);
+  }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720"
+  aria-label="The Cartographer's Vault: explore a flooded maze, collect three Sun Shards per depth, and escape through the Tide Gate before the tide clock runs out. Move with WASD or arrow keys, or click a charted corridor to walk there."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
